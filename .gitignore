@@ -4,3 +4,11 @@ node_modules/
 *.log
 dist/
 build/
+
+DATABASE_URL=postgresql://postgres:[YOUR-PASSWORD]@db.eogdmpfpzvdotjsrnbsd.supabase.co:5432/postgres
+
+DB_HOST=db.eogdmpfpzvdotjsrnbsd.supabase.co
+DB_PORT=5432
+DB_NAME=postgres
+DB_USER=postgres
+DB_PASSWORD=admin123
