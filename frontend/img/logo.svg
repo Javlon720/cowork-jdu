@@ -1,0 +1,23 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gear_grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a365d;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2b6cb0;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="letter_grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#38a169;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#48bb78;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <path d="M100 40 H140 C160 40 170 55 170 70 C170 85 160 95 145 95 H100 V40 Z" fill="url(#letter_grad)" />
+  <path d="M100 95 H145 C165 95 175 110 175 130 C175 150 165 165 140 165 H100 V95 Z" fill="url(#letter_grad)" />
+
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M100 155 C130.376 155 155 130.376 155 100 C155 69.6243 130.376 45 100 45 C69.6243 45 45 69.6243 45 100 C45 130.376 69.6243 155 100 155 Z M100 125 C113.807 125 125 113.807 125 100 C125 86.1929 113.807 75 100 75 C86.1929 75 75 86.1929 75 100 C75 113.807 86.1929 125 100 125 Z" fill="url(#gear_grad)" />
+  
+  <rect x="92" y="35" width="16" height="15" rx="2" fill="url(#gear_grad)" />
+  <rect x="92" y="150" width="16" height="15" rx="2" fill="url(#gear_grad)" />
+  <rect x="35" y="92" width="15" height="16" rx="2" fill="url(#gear_grad)" />
+  <rect x="110" y="48" width="15" height="15" rx="2" transform="rotate(45 110 48)" fill="url(#gear_grad)" />
+  <rect x="48" y="110" width="15" height="15" rx="2" transform="rotate(45 48 110)" fill="url(#gear_grad)" />
+</svg>

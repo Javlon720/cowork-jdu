@@ -1,4 +1,4 @@
-# SmartStock Lite - Auto-Completed
+# Warego - Setup Guide
 
 ## Project Setup
 

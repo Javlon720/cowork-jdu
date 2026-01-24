@@ -1,10 +1,10 @@
-# SmartStock Lite
+# Warego
 
 Kichik biznes inventar boshqaruv tizimi
 
 ## 📋 Loyiha haqida
 
-SmartStock Lite — kichik do'kon va ombor egalari uchun mahsulotlarni qo'shish, tahrirlash, kirim/chiqimni kuzatish, kam qolgan mahsulotlar uchun ogohlantirish va CSV hisobot yaratish imkonini beruvchi tizim.
+Warego — kichik do'kon va ombor egalari uchun mahsulotlarni qo'shish, tahrirlash, kirim/chiqimni kuzatish, kam qolgan mahsulotlar uchun ogohlantirish va CSV hisobot yaratish imkonini beruvchi tizim.
 
 ## ✨ Asosiy funksiyalar
 
@@ -41,7 +41,7 @@ SmartStock Lite — kichik do'kon va ombor egalari uchun mahsulotlarni qo'shish,
 
 1. **Loyihani klonlash yoki yuklab olish**
 ```bash
-cd cowork-jdu
+cd warego
 ```
 
 2. **Paketlarni o'rnatish**
@@ -165,7 +165,7 @@ Tizim desktop va mobile qurilmalar uchun moslashgan:
 ## 📁 Loyiha strukturası
 
 ```
-smartstock-lite/
+warego/
 ├── backend/
 │   ├── config/
 │   │   └── database.js
@@ -200,14 +200,7 @@ smartstock-lite/
 │   └── admin.html
 ├── scripts/
 │   └── init-db.js
-├── docs/
-│   ├── 企画書.md
-│   ├── 設計書.md
-│   ├── 作業スケジュール.md
-│   ├── テスト仕様書.md
-│   ├── 作業報告書.md
-│   ├── 成果報告書.md
-│   └── プレゼン資料.md
+
 ├── server.js
 ├── package.json
 └── README.md
@@ -222,18 +215,9 @@ smartstock-lite/
 
 ## 🧪 Test
 
-Testlar `docs/テスト仕様書.md` faylida batafsil yozilgan.
+Testlar hozircha mavjud emas.
 
-## 📚 Hujjatlar
 
-Barcha hujjatlar `docs/` papkasida:
-- 企画書.md - Loyiha rejasi
-- 設計書.md - Dizayn hujjati
-- 作業スケジュール.md - Ish jadvali
-- テスト仕様書.md - Test spetsifikatsiyasi
-- 作業報告書.md - Ish hisobotlari
-- 成果報告書.md - Natijalar hisoboti
-- プレゼン資料.md - Prezentatsiya materiallari
 
 ## 🤝 Yordam
 
@@ -245,4 +229,4 @@ Bu loyiha test maqsadida yaratilgan.
 
 ## 👨‍💻 Muallif
 
-SmartStock Lite Development Team
+Warego Development Team

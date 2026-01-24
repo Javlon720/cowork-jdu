@@ -26,6 +26,18 @@ function updateThemeSwitch() {
     if (themeLabel) {
         themeLabel.textContent = currentTheme === 'dark' ? 'Dark' : 'Light';
     }
+    updateLogo();
+}
+
+function updateLogo() {
+    const logoImgs = document.querySelectorAll('.warego-icon img');
+    logoImgs.forEach(img => {
+        if (currentTheme === 'dark') {
+            img.src = 'img/logo-white.svg';
+        } else {
+            img.src = 'img/logo.svg';
+        }
+    });
 }
 
 // Apply theme immediately to prevent flash
