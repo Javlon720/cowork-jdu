@@ -1,24 +1,34 @@
-const pool = require('../config/database');
+const supabase = require('../config/supabase');
 const bcrypt = require('bcryptjs');
 
 class User {
   static async findByUsername(username) {
-    const result = await pool.query(
-      'SELECT * FROM users WHERE username = $1',
-      [username]
-    );
-    return result.rows[0];
+    const { data, error } = await supabase
+      .from('users')
+      .select('*')
+      .eq('username', username)
+      .single();
+
+    if (error && error.code !== 'PGRST116') { // PGRST116 is "Row not found"
+      console.error('User.findByUsername error:', error);
+    }
+    return data;
   }
 
   static async create(data) {
     const { username, password, role } = data;
     const hashedPassword = await bcrypt.hash(password, 10);
-    const result = await pool.query(
-      `INSERT INTO users (username, password, role) 
-       VALUES ($1, $2, $3) RETURNING id, username, role`,
-      [username, hashedPassword, role || 'user']
-    );
-    return result.rows[0];
+
+    const { data: newUser, error } = await supabase
+      .from('users')
+      .insert([{ username, password: hashedPassword, role: role || 'user' }])
+      .select()
+      .single();
+
+    if (error) {
+      throw error;
+    }
+    return newUser;
   }
 
   static async verifyPassword(plainPassword, hashedPassword) {

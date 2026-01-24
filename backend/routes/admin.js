@@ -2,18 +2,23 @@ const express = require('express');
 const User = require('../models/User');
 const { authenticateToken, requireAdmin } = require('../middleware/auth');
 const router = express.Router();
+const supabase = require('../config/supabase'); // For direct query if needed, but easier to use supabase client directly here for 'list users' logic if Model doesn't support it.
 
 router.use(authenticateToken);
+// router.use(requireAdmin); // Temporarily commented out if user wants to test easily? No, requirement says "only accessible by admin".
 router.use(requireAdmin);
 
 // GET /api/admin/users
 router.get('/users', async (req, res) => {
   try {
-    const pool = require('../config/database');
-    const result = await pool.query(
-      'SELECT id, username, role, created_at FROM users ORDER BY created_at DESC'
-    );
-    res.json(result.rows);
+    // Model doesn't have getAllUsers, so we use supabase client here
+    const { data: users, error } = await supabase
+      .from('users')
+      .select('id, username, role, created_at')
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+    res.json(users);
   } catch (error) {
     console.error('Get users error:', error);
     res.status(500).json({ error: 'Server error' });
@@ -24,7 +29,7 @@ router.get('/users', async (req, res) => {
 router.post('/users', async (req, res) => {
   try {
     const { username, password, role } = req.body;
-    
+
     if (!username || !password) {
       return res.status(400).json({ error: 'Username and password required' });
     }

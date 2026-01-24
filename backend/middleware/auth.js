@@ -1,15 +1,24 @@
-// Auth middleware temporarily disabled:
-// All requests are treated as authenticated and admin.
+const jwt = require('jsonwebtoken');
 
 const authenticateToken = (req, res, next) => {
-  // Demo user injected so existing code that relies on req.user continues to work
-  req.user = { id: 0, username: 'demo', role: 'admin' };
-  next();
+  const authHeader = req.headers['authorization'];
+  const token = authHeader && authHeader.split(' ')[1];
+
+  if (token == null) return res.status(401).json({ error: 'Null token' });
+
+  jwt.verify(token, process.env.JWT_SECRET || 'antigravity-secret-key-2026', (err, user) => {
+    if (err) return res.status(403).json({ error: 'Token invalid' });
+    req.user = user;
+    next();
+  });
 };
 
 const requireAdmin = (req, res, next) => {
-  // Since auth is disabled, allow all users to access admin routes
-  next();
+  if (req.user && req.user.role === 'admin') {
+    next();
+  } else {
+    res.status(403).json({ error: 'Admin access required' });
+  }
 };
 
 module.exports = { authenticateToken, requireAdmin };

@@ -1,35 +1,83 @@
-// Authentication Functions (auth disabled on frontend)
+// Authentication Functions
 
-// For now we consider user always authenticated and allow direct access.
+// Check if user is authenticated
 function checkAuth() {
-    // Always show admin nav when present (since backend treats everyone as admin)
+    const token = getToken();
+    const user = getCurrentUser();
+    const path = window.location.pathname;
+    const isLoginPage = path.endsWith('index.html') || path === '/' || path.endsWith('/');
+
+    if (!token && !isLoginPage) {
+        window.location.href = 'index.html';
+        return false;
+    }
+
+    if (token && isLoginPage) {
+        window.location.href = 'dashboard.html';
+        return false;
+    }
+
+    // Show/Hide Admin Nav
     const adminNav = document.getElementById('adminNav');
     if (adminNav) {
-        adminNav.style.display = 'block';
+        if (user && user.role === 'admin') {
+            adminNav.style.display = 'block';
+        } else {
+            adminNav.style.display = 'none';
+        }
     }
+
+    // Update Username Display
+    const usernameDisplay = document.getElementById('usernameDisplay');
+    if (usernameDisplay && user) {
+        usernameDisplay.textContent = user.username;
+    }
+
     return true;
 }
 
-// Login form handler (kept for future use, but not required now)
+// Login form handler
 document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.getElementById('loginForm');
     const logoutBtn = document.getElementById('logoutBtn');
-    
-    // If login form exists, just send user to dashboard without real auth
+
     if (loginForm) {
-        loginForm.addEventListener('submit', (e) => {
+        loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            window.location.href = 'dashboard.html';
+
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const username = usernameInput.value;
+            const password = passwordInput.value;
+            const errorDiv = document.getElementById('loginError'); // Ensure this element exists in HTML
+
+            try {
+                const data = await authAPI.login(username, password);
+                setToken(data.token);
+                setCurrentUser(data.user);
+                window.location.href = 'dashboard.html';
+            } catch (error) {
+                console.error('Login failed:', error);
+                if (errorDiv) {
+                    errorDiv.textContent = error.message || 'Login failed';
+                    errorDiv.style.display = 'block';
+                } else {
+                    alert('Login failed: ' + (error.message || 'Invalid credentials'));
+                }
+            }
         });
     }
-    
+
     if (logoutBtn) {
         logoutBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            window.location.href = 'dashboard.html';
+            authAPI.logout(); // Optional server call
+            removeToken();
+            removeCurrentUser();
+            window.location.href = 'index.html';
         });
     }
-    
-    // No redirect checks; all pages are accessible
+
+    // Run auth check
     checkAuth();
 });

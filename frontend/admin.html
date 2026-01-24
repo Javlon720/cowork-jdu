@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Warego - Admin Panel</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/logo.css">
+    <script src="js/auth-guard.js"></script>
 </head>
+
 <body>
     <nav class="navbar navbar-expand-lg">
         <div class="container-fluid">
@@ -28,8 +32,10 @@
                             </linearGradient>
                         </defs>
                         <path d="M20 15 L80 15 L95 50 L80 85 L20 85 L5 50 Z" fill="url(#waregoGradient)" />
-                        <path d="M35 50 L35 70 L50 70 L50 60 L45 60 L45 50 Z M40 45 L50 45 L50 50 L40 50 Z" fill="#0f172a" opacity="0.8" />
-                        <path d="M25 75 Q35 60, 50 50 Q65 40, 75 30" stroke="url(#arrowGradient)" stroke-width="6" fill="none" stroke-linecap="round" />
+                        <path d="M35 50 L35 70 L50 70 L50 60 L45 60 L45 50 Z M40 45 L50 45 L50 50 L40 50 Z"
+                            fill="#0f172a" opacity="0.8" />
+                        <path d="M25 75 Q35 60, 50 50 Q65 40, 75 30" stroke="url(#arrowGradient)" stroke-width="6"
+                            fill="none" stroke-linecap="round" />
                         <path d="M70 28 L75 30 L72 35" fill="url(#arrowGradient)" />
                     </svg>
                 </div>
@@ -86,7 +92,9 @@
                 <div class="card fade-in">
                     <div class="card-header d-flex justify-content-between align-items-center">
                         <h5 class="mb-0" data-i18n="users">Users</h5>
-                        <button class="btn btn-primary btn-sm btn-animate" data-bs-toggle="modal" data-bs-target="#userModal" onclick="openUserModal()" data-i18n="newUser">+ New User</button>
+                        <button class="btn btn-primary btn-sm btn-animate" data-bs-toggle="modal"
+                            data-bs-target="#userModal" onclick="openUserModal()" data-i18n="newUser">+ New
+                            User</button>
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
@@ -140,8 +148,10 @@
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="cancel">Cancel</button>
-                    <button type="button" class="btn btn-primary btn-animate" onclick="saveUser()" data-i18n="save">Save</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
+                        data-i18n="cancel">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-animate" onclick="saveUser()"
+                        data-i18n="save">Save</button>
                 </div>
             </div>
         </div>
@@ -152,6 +162,8 @@
     <script src="js/i18n.js"></script>
     <script src="js/auth.js"></script>
     <script src="js/api.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/admin.js"></script>
 </body>
+
 </html>
