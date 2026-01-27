@@ -1,5 +1,3 @@
-// Admin Panel Functions
-
 async function loadUsers() {
     try {
         const users = await adminAPI.getUsers();
@@ -33,10 +31,10 @@ function renderUsers(users) {
 
         return `
             <tr>
-                <td>${user.id}</td>
+                <td class="text-center-align fw-bold">${user.id}</td>
                 <td>${user.username}</td>
-                <td>${roleBadge}</td>
-                <td>${date}</td>
+                <td class="text-center-align">${roleBadge}</td>
+                <td class="text-center-align">${date}</td>
             </tr>
         `;
     }).join('');
@@ -92,21 +90,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const user = getCurrentUser();
         if (user && user.role === 'admin') {
             loadUsers();
+            initRealtime();
         } else {
             window.location.href = 'dashboard.html';
         }
     }
 });
 
-// Reload on language change
 document.addEventListener('languageChanged', () => {
     loadUsers();
 });
 
-// Realtime Updates
 async function initRealtime() {
     try {
-        // Fetch config
         const response = await fetch('/api/config');
         const config = await response.json();
 
@@ -128,7 +124,7 @@ async function initRealtime() {
                 },
                 (payload) => {
                     console.log('Realtime change:', payload);
-                    loadUsers(); // Simply reload the list on any change
+                    loadUsers();
                 }
             )
             .subscribe((status) => {
@@ -141,15 +137,3 @@ async function initRealtime() {
         console.error('Realtime init error:', error);
     }
 }
-
-document.addEventListener('DOMContentLoaded', () => {
-    if (checkAuth()) {
-        const user = getCurrentUser();
-        if (user && user.role === 'admin') {
-            loadUsers();
-            initRealtime(); // Helper function to init realtime
-        } else {
-            window.location.href = 'dashboard.html';
-        }
-    }
-});

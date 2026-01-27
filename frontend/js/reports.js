@@ -1,10 +1,8 @@
-// Reports Functions
-
 async function loadReports() {
     try {
         const products = await productsAPI.getAll();
         const alerts = await stockAPI.getAlerts();
-        
+
         updateStats(products, alerts);
     } catch (error) {
         console.error('Load reports error:', error);
@@ -16,7 +14,7 @@ function updateStats(products, alerts) {
     const totalProducts = products.length;
     const totalValue = products.reduce((sum, p) => sum + (p.price * p.stock), 0);
     const lowStock = alerts.length;
-    
+
     document.getElementById('statTotalProducts').textContent = totalProducts;
     document.getElementById('statTotalValue').textContent = formatCurrency(totalValue);
     document.getElementById('statLowStock').textContent = lowStock;
@@ -49,7 +47,7 @@ function showAlert(message, type = 'info') {
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     `;
     document.body.appendChild(alertDiv);
-    
+
     setTimeout(() => {
         alertDiv.remove();
     }, 5000);
