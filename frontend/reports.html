@@ -4,12 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Warego - Reports</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>Warego - Inventory Reports</title>
+    <link rel="icon" href="img/logo.png" type="image/png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/logo.css">
     <script src="js/auth-guard.js"></script>
@@ -20,7 +21,7 @@
         <div class="container-fluid">
             <a class="navbar-brand warego-logo" href="dashboard.html">
                 <div class="warego-icon">
-                    <img src="img/logo.svg" alt="Warego Logo">
+                    <img src="img/logo.png" alt="Warego Logo">
                 </div>
                 <span class="warego-text">Warego</span>
             </a>
@@ -45,27 +46,68 @@
                         <a class="nav-link" href="admin.html" data-i18n="admin">Admin</a>
                     </li>
                 </ul>
-                <div class="d-flex align-items-center">
-                    <div class="lang-switcher">
-                        <span class="lang-select-label">Language:</span>
-                        <div class="lang-select-wrapper">
-                            <select class="lang-select" id="lang-select" onchange="setLanguage(this.value)">
-                                <option value="en">English</option>
+
+                <div class="ms-auto d-flex align-items-center gap-3">
+                    <div class="d-flex align-items-center gap-3 me-2">
+                        <div class="compact-control">
+                            <label class="compact-toggle-switch">
+                                <input type="checkbox" id="theme-toggle">
+                                <span class="compact-toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="compact-control">
+                            <select class="compact-select" id="lang-select" onchange="setLanguage(this.value)">
+                                <option value="en">EN</option>
                                 <option value="ja">日本語</option>
                             </select>
                         </div>
                     </div>
-                    <div class="theme-toggle-wrapper">
-                        <span class="theme-toggle-label" id="theme-label">Light</span>
-                        <label class="theme-toggle-switch">
-                            <input type="checkbox" id="theme-toggle">
-                            <span class="theme-toggle-slider"></span>
-                        </label>
+
+                    <div class="user-profile-wrapper">
+                        <div class="avatar-container" id="userProfileBtn">
+                            <img src="https://ui-avatars.com/api/?name=Admin&background=random" class="user-avatar"
+                                id="sidebarAvatarImg">
+                            <div class="online-status"></div>
+                        </div>
+
+                        <div class="user-dropdown-menu" id="userDropdownMenu">
+                            <div class="user-dropdown-header">
+                                <div class="user-name" id="displayUserName">Admin</div>
+                                <div class="user-role" id="displayUserRole">Administrator</div>
+                            </div>
+
+                            <a href="#" class="user-dropdown-item" onclick="handleEditProfile()">
+                                <span>👤</span>
+                                <span data-i18n="editProfile">Edit Profile</span>
+                            </a>
+                            <a href="#" class="user-dropdown-item" onclick="handleChangeName()">
+                                <span>✏️</span>
+                                <span data-i18n="changeName">Change Name</span>
+                            </a>
+                            <a href="#" class="user-dropdown-item" onclick="handleChangePassword()">
+                                <span>🔑</span>
+                                <span data-i18n="changePassword">Change Password</span>
+                            </a>
+                            <a href="#" class="user-dropdown-item"
+                                onclick="document.getElementById('avatarUploadInput').click()">
+                                <span>🖼️</span>
+                                <span data-i18n="changeImage">Change Profile Image</span>
+                            </a>
+
+                            <div class="user-dropdown-divider"></div>
+
+                            <a href="#" class="user-dropdown-item text-danger" onclick="logout()">
+                                <span>🚪</span>
+                                <span data-i18n="logout">Logout</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </nav>
+
+    <input type="file" id="avatarUploadInput" style="display: none;" accept="image/*">
 
     <div class="container-fluid mt-4">
         <h2 class="mb-4" data-i18n="reports">Reports</h2>
@@ -104,21 +146,21 @@
                     <div class="card-body">
                         <div class="row" id="statsContent">
                             <div class="col-12 col-md-4 mb-3">
-                                <div class="p-3 bg-light rounded">
+                                <div class="p-3 stat-box text-center-align">
                                     <h6 class="text-muted" data-i18n="totalProducts">Total Products</h6>
-                                    <h4 id="statTotalProducts">0</h4>
+                                    <h4 id="statTotalProducts" class="fw-bold">0</h4>
                                 </div>
                             </div>
                             <div class="col-12 col-md-4 mb-3">
-                                <div class="p-3 bg-light rounded">
+                                <div class="p-3 stat-box text-center-align">
                                     <h6 class="text-muted" data-i18n="totalValue">Total Value</h6>
-                                    <h4 id="statTotalValue">0</h4>
+                                    <h4 id="statTotalValue" class="fw-bold text-success">0</h4>
                                 </div>
                             </div>
                             <div class="col-12 col-md-4 mb-3">
-                                <div class="p-3 bg-light rounded">
+                                <div class="p-3 stat-box text-center-align">
                                     <h6 class="text-muted" data-i18n="lowStock">Low Stock</h6>
-                                    <h4 id="statLowStock">0</h4>
+                                    <h4 id="statLowStock" class="fw-bold text-warning">0</h4>
                                 </div>
                             </div>
                         </div>
@@ -130,9 +172,11 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/theme.js"></script>
+    <script src="js/sidebar.js"></script>
     <script src="js/i18n.js"></script>
     <script src="js/auth.js"></script>
     <script src="js/api.js"></script>
+    <script src="js/user-profile.js"></script>
     <script src="js/reports.js"></script>
 </body>
 
