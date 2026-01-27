@@ -3,7 +3,6 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const router = express.Router();
 
-// POST /api/auth/login
 router.post('/login', async (req, res) => {
   try {
     const { username, password } = req.body;
@@ -42,7 +41,6 @@ router.post('/login', async (req, res) => {
   }
 });
 
-// POST /api/auth/logout (client-side token removal)
 router.post('/logout', (req, res) => {
   res.json({ message: 'Logged out successfully' });
 });

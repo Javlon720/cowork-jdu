@@ -3,10 +3,8 @@ const Product = require('../models/Product');
 const { authenticateToken } = require('../middleware/auth');
 const router = express.Router();
 
-// All routes require authentication
 router.use(authenticateToken);
 
-// GET /api/products
 router.get('/', async (req, res) => {
   try {
     const products = await Product.getAll();
@@ -17,7 +15,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET /api/products/:id
 router.get('/:id', async (req, res) => {
   try {
     const product = await Product.getById(req.params.id);
@@ -31,11 +28,10 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// POST /api/products
 router.post('/', async (req, res) => {
   try {
     const { name, category, price, stock, min_limit } = req.body;
-    
+
     if (!name || price === undefined || stock === undefined) {
       return res.status(400).json({ error: 'Name, price, and stock are required' });
     }
@@ -55,11 +51,10 @@ router.post('/', async (req, res) => {
   }
 });
 
-// PUT /api/products/:id
 router.put('/:id', async (req, res) => {
   try {
     const { name, category, price, stock, min_limit } = req.body;
-    
+
     const product = await Product.update(req.params.id, {
       name,
       category: category || 'Uncategorized',
@@ -79,7 +74,6 @@ router.put('/:id', async (req, res) => {
   }
 });
 
-// DELETE /api/products/:id
 router.delete('/:id', async (req, res) => {
   try {
     await Product.delete(req.params.id);

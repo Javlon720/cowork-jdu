@@ -5,9 +5,8 @@ function generateStartToken() {
     console.log('⚠️  Database connection restricted by RLS (Anon Key).');
     console.log('⚡ Generating offline Admin Token using JWT_SECRET...');
 
-    // Mock Admin Data (Matches what would be in the DB)
     const user = {
-        id: 1, // Assumes ID 1 for default admin
+        id: 1,
         username: 'admin',
         role: 'admin'
     };

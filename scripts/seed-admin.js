@@ -5,14 +5,12 @@ async function seedAdmin() {
     try {
         console.log('🌱 Seeding Admin User...');
 
-        // Check if admin exists
         const existingAdmin = await User.findByUsername('admin');
         if (existingAdmin) {
             console.log('✅ Admin user already exists.');
             process.exit(0);
         }
 
-        // Create admin
         await User.create({
             username: 'admin',
             password: 'admin123',

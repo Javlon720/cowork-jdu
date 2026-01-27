@@ -7,7 +7,6 @@ const router = express.Router();
 
 router.use(authenticateToken);
 
-// GET /api/export/csv
 router.get('/csv', async (req, res) => {
   try {
     const { type = 'products' } = req.query;
@@ -15,7 +14,7 @@ router.get('/csv', async (req, res) => {
     if (type === 'products') {
       const products = await Product.getAll();
       const columns = ['id', 'name', 'category', 'price', 'stock', 'min_limit'];
-      
+
       stringify(products, { header: true, columns }, (err, output) => {
         if (err) {
           return res.status(500).json({ error: 'CSV generation error' });
@@ -27,7 +26,7 @@ router.get('/csv', async (req, res) => {
     } else if (type === 'stock') {
       const entries = await StockEntry.getAll();
       const columns = ['id', 'product_name', 'category', 'quantity', 'type', 'date', 'comment'];
-      
+
       stringify(entries, { header: true, columns }, (err, output) => {
         if (err) {
           return res.status(500).json({ error: 'CSV generation error' });

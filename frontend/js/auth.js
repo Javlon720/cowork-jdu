@@ -1,6 +1,3 @@
-// Authentication Functions
-
-// Check if user is authenticated
 function checkAuth() {
     const token = getToken();
     const user = getCurrentUser();
@@ -17,7 +14,6 @@ function checkAuth() {
         return false;
     }
 
-    // Show/Hide Admin Nav
     const adminNav = document.getElementById('adminNav');
     if (adminNav) {
         if (user && user.role === 'admin') {
@@ -27,7 +23,6 @@ function checkAuth() {
         }
     }
 
-    // Update Username Display
     const usernameDisplay = document.getElementById('usernameDisplay');
     if (usernameDisplay && user) {
         usernameDisplay.textContent = user.username;
@@ -36,7 +31,6 @@ function checkAuth() {
     return true;
 }
 
-// Login form handler
 document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.getElementById('loginForm');
     const logoutBtn = document.getElementById('logoutBtn');
@@ -49,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const passwordInput = document.getElementById('password');
             const username = usernameInput.value;
             const password = passwordInput.value;
-            const errorDiv = document.getElementById('loginError'); // Ensure this element exists in HTML
+            const errorDiv = document.getElementById('loginError');
 
             try {
                 const data = await authAPI.login(username, password);
@@ -71,13 +65,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (logoutBtn) {
         logoutBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            authAPI.logout(); // Optional server call
+            authAPI.logout();
             removeToken();
             removeCurrentUser();
             window.location.href = 'index.html';
         });
     }
 
-    // Run auth check
     checkAuth();
 });

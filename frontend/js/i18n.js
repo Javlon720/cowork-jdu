@@ -1,16 +1,11 @@
-// Internationalization (i18n) - Multi-language Support
-
 const translations = {
     en: {
-        // Navigation
         dashboard: "Dashboard",
         products: "Products",
         stock: "Stock Entry",
         reports: "Reports",
         admin: "Admin",
         logout: "Logout",
-        
-        // Dashboard
         totalProducts: "Total Products",
         totalValue: "Total Value",
         lowStock: "Low Stock",
@@ -24,8 +19,6 @@ const translations = {
         status: "Status",
         loading: "Loading...",
         noLowStock: "No low stock products",
-        
-        // Products
         productList: "Products",
         newProduct: "+ New Product",
         search: "Search...",
@@ -51,8 +44,6 @@ const translations = {
         outOfStock: "Out of Stock",
         low: "Low",
         good: "Good",
-        
-        // Stock
         stockEntry: "Stock Entry",
         stockIn: "📥 Stock In",
         stockOut: "📤 Stock Out",
@@ -67,8 +58,6 @@ const translations = {
         type: "Type",
         date: "Date",
         noHistory: "No history",
-        
-        // Reports
         reports: "Reports",
         export: "Export",
         productListExport: "Product List",
@@ -79,8 +68,6 @@ const translations = {
         statistics: "Statistics",
         productsExported: "Products CSV file downloaded",
         stockExported: "Stock entries CSV file downloaded",
-        
-        // Admin
         adminPanel: "Admin Panel",
         users: "Users",
         newUser: "+ New User",
@@ -90,22 +77,23 @@ const translations = {
         createdAt: "Created At",
         userAdded: "User added",
         noUsers: "No users found",
-        
-        // Common
         error: "Error",
         success: "Success",
-        warning: "Warning"
+        warning: "Warning",
+        theme: "Theme",
+        language: "Language",
+        editProfile: "Edit Profile",
+        changeName: "Change Name",
+        changePassword: "Change Password",
+        changeImage: "Change Profile Image"
     },
     ja: {
-        // Navigation
         dashboard: "ダッシュボード",
         products: "商品",
         stock: "入出庫",
         reports: "レポート",
         admin: "管理",
         logout: "ログアウト",
-        
-        // Dashboard
         totalProducts: "総商品数",
         totalValue: "総価値",
         lowStock: "在庫不足",
@@ -119,8 +107,6 @@ const translations = {
         status: "状態",
         loading: "読み込み中...",
         noLowStock: "在庫不足商品はありません",
-        
-        // Products
         productList: "商品一覧",
         newProduct: "+ 新規商品",
         search: "検索...",
@@ -146,8 +132,6 @@ const translations = {
         outOfStock: "在庫切れ",
         low: "少ない",
         good: "良好",
-        
-        // Stock
         stockEntry: "入出庫",
         stockIn: "📥 入庫",
         stockOut: "📤 出庫",
@@ -162,8 +146,6 @@ const translations = {
         type: "種類",
         date: "日付",
         noHistory: "履歴がありません",
-        
-        // Reports
         reports: "レポート",
         export: "エクスポート",
         productListExport: "商品一覧",
@@ -174,8 +156,6 @@ const translations = {
         statistics: "統計",
         productsExported: "商品CSVファイルがダウンロードされました",
         stockExported: "在庫履歴CSVファイルがダウンロードされました",
-        
-        // Admin
         adminPanel: "管理パネル",
         users: "ユーザー",
         newUser: "+ 新規ユーザー",
@@ -185,11 +165,15 @@ const translations = {
         createdAt: "作成日",
         userAdded: "ユーザーが追加されました",
         noUsers: "ユーザーが見つかりません",
-        
-        // Common
         error: "エラー",
         success: "成功",
-        warning: "警告"
+        warning: "警告",
+        theme: "テーマ",
+        language: "言語",
+        editProfile: "プロフィール編集",
+        changeName: "名前変更",
+        changePassword: "パスワード変更",
+        changeImage: "画像変更"
     }
 };
 
@@ -206,29 +190,24 @@ function t(key) {
 }
 
 function updatePageText() {
-    // Update all elements with data-i18n attribute
     document.querySelectorAll('[data-i18n]').forEach(element => {
         const key = element.getAttribute('data-i18n');
         element.textContent = t(key);
     });
-    
-    // Update placeholders
+
     document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
         const key = element.getAttribute('data-i18n-placeholder');
         element.placeholder = t(key);
     });
-    
-    // Update titles
+
     document.querySelectorAll('[data-i18n-title]').forEach(element => {
         const key = element.getAttribute('data-i18n-title');
         element.title = t(key);
     });
-    
-    // Trigger custom event for page-specific updates
+
     document.dispatchEvent(new CustomEvent('languageChanged', { detail: currentLang }));
 }
 
-// Initialize language on page load
 document.addEventListener('DOMContentLoaded', () => {
     updatePageText();
     updateLanguageSelect();
@@ -241,7 +220,6 @@ function updateLanguageSelect() {
     }
 }
 
-// Update language select when language changes
 document.addEventListener('languageChanged', () => {
     updateLanguageSelect();
 });

@@ -1,39 +1,30 @@
-// API Utility Functions
-
 const API_BASE = '/api';
 
-// Get auth token from localStorage
 function getToken() {
     return localStorage.getItem('token');
 }
 
-// Set auth token
 function setToken(token) {
     localStorage.setItem('token', token);
 }
 
-// Remove auth token
 function removeToken() {
     localStorage.removeItem('token');
 }
 
-// Get current user
 function getCurrentUser() {
     const userStr = localStorage.getItem('user');
     return userStr ? JSON.parse(userStr) : null;
 }
 
-// Set current user
 function setCurrentUser(user) {
     localStorage.setItem('user', JSON.stringify(user));
 }
 
-// Remove current user
 function removeCurrentUser() {
     localStorage.removeItem('user');
 }
 
-// API request helper
 async function apiRequest(endpoint, options = {}) {
     const token = getToken();
     const headers = {
@@ -52,7 +43,6 @@ async function apiRequest(endpoint, options = {}) {
         });
 
         if (response.status === 401) {
-            // Unauthorized - redirect to login
             removeToken();
             removeCurrentUser();
             window.location.href = '/';
@@ -60,7 +50,7 @@ async function apiRequest(endpoint, options = {}) {
         }
 
         const data = await response.json();
-        
+
         if (!response.ok) {
             throw new Error(data.error || 'Request failed');
         }
@@ -72,7 +62,6 @@ async function apiRequest(endpoint, options = {}) {
     }
 }
 
-// Auth API
 const authAPI = {
     login: async (username, password) => {
         return await apiRequest('/auth/login', {
@@ -87,7 +76,6 @@ const authAPI = {
     }
 };
 
-// Products API
 const productsAPI = {
     getAll: async () => {
         return await apiRequest('/products');
@@ -114,7 +102,6 @@ const productsAPI = {
     }
 };
 
-// Stock API
 const stockAPI = {
     in: async (productId, quantity, comment) => {
         return await apiRequest('/stock/in', {
@@ -136,7 +123,6 @@ const stockAPI = {
     }
 };
 
-// Export API
 const exportAPI = {
     csv: async (type) => {
         const response = await fetch(`${API_BASE}/export/csv?type=${type}`, {
@@ -144,7 +130,7 @@ const exportAPI = {
                 'Authorization': `Bearer ${getToken()}`
             }
         });
-        
+
         if (response.status === 401) {
             removeToken();
             removeCurrentUser();
@@ -164,7 +150,6 @@ const exportAPI = {
     }
 };
 
-// Admin API
 const adminAPI = {
     getUsers: async () => {
         return await apiRequest('/admin/users');
@@ -173,6 +158,30 @@ const adminAPI = {
         return await apiRequest('/admin/users', {
             method: 'POST',
             body: JSON.stringify(data)
+        });
+    }
+};
+
+const profileAPI = {
+    getProfile: async () => {
+        return await apiRequest('/profile');
+    },
+    updateInfo: async (full_name) => {
+        return await apiRequest('/profile/info', {
+            method: 'PUT',
+            body: JSON.stringify({ full_name })
+        });
+    },
+    updatePassword: async (currentPassword, newPassword) => {
+        return await apiRequest('/profile/password', {
+            method: 'PUT',
+            body: JSON.stringify({ currentPassword, newPassword })
+        });
+    },
+    updateAvatar: async (avatar_url) => {
+        return await apiRequest('/profile/avatar', {
+            method: 'PUT',
+            body: JSON.stringify({ avatar_url })
         });
     }
 };

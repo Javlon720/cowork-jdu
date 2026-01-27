@@ -6,7 +6,6 @@ const router = express.Router();
 
 router.use(authenticateToken);
 
-// POST /api/stock/in
 router.post('/in', async (req, res) => {
   try {
     const { product_id, quantity, comment } = req.body;
@@ -29,7 +28,6 @@ router.post('/in', async (req, res) => {
   }
 });
 
-// POST /api/stock/out
 router.post('/out', async (req, res) => {
   try {
     const { product_id, quantity, comment } = req.body;
@@ -38,7 +36,6 @@ router.post('/out', async (req, res) => {
       return res.status(400).json({ error: 'Valid product_id and quantity required' });
     }
 
-    // Check if product has enough stock
     const product = await Product.getById(product_id);
     if (!product) {
       return res.status(404).json({ error: 'Product not found' });
@@ -61,7 +58,6 @@ router.post('/out', async (req, res) => {
   }
 });
 
-// GET /api/stock/alerts
 router.get('/alerts', async (req, res) => {
   try {
     const lowStockProducts = await Product.getLowStock();
@@ -72,7 +68,6 @@ router.get('/alerts', async (req, res) => {
   }
 });
 
-// GET /api/stock/entries
 router.get('/entries', async (req, res) => {
   try {
     const entries = await StockEntry.getAll();

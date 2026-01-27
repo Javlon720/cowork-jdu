@@ -58,18 +58,6 @@ class Product {
   }
 
   static async getLowStock() {
-    // Note: Simple filter. Supabase JS doesn't support "stock <= min_limit" column comparison directly 
-    // in basic filter syntax without custom filter logic or RPC if comparisons are complex.
-    // But 'lte' takes a specific value, not a column name.
-    // Workaround: Get all products and filter in JS, OR use a raw query if absolutely needed.
-    // However, Supabase JS mostly supports column filtering if enabled? No, .lte('stock', 'min_limit') compares to string "min_limit".
-    // Better strategy for standard client: Fetch where stock <= constant? No, both columns vary.
-    // Solution 1: Fetch all and filter (easiest for small inventories).
-    // Solution 2: Create a View in DB `low_stock_products` and select from it.
-    // Given user only has Anon Key (no CREATE VIEW), I'll use JS filtering for now.
-
-    // Check if we can use .lte. Wait, we can't compare two columns easily in client.
-    // I will fetch all and filter in JS.
     const { data, error } = await supabase
       .from('products')
       .select('*');

@@ -2,16 +2,13 @@ const express = require('express');
 const User = require('../models/User');
 const { authenticateToken, requireAdmin } = require('../middleware/auth');
 const router = express.Router();
-const supabase = require('../config/supabase'); // For direct query if needed, but easier to use supabase client directly here for 'list users' logic if Model doesn't support it.
+const supabase = require('../config/supabase');
 
 router.use(authenticateToken);
-// router.use(requireAdmin); // Temporarily commented out if user wants to test easily? No, requirement says "only accessible by admin".
 router.use(requireAdmin);
 
-// GET /api/admin/users
 router.get('/users', async (req, res) => {
   try {
-    // Model doesn't have getAllUsers, so we use supabase client here
     const { data: users, error } = await supabase
       .from('users')
       .select('id, username, role, created_at')
@@ -25,7 +22,6 @@ router.get('/users', async (req, res) => {
   }
 });
 
-// POST /api/admin/users
 router.post('/users', async (req, res) => {
   try {
     const { username, password, role } = req.body;
