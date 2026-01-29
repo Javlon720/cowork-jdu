@@ -20,15 +20,87 @@
 <body>
     <nav class="navbar navbar-expand-lg">
         <div class="container-fluid">
-            <a class="navbar-brand warego-logo" href="dashboard.html">
-                <div class="warego-icon">
-                    <img src="img/logo.png" alt="Warego Logo">
-                </div>
-                <span class="warego-text">Warego</span>
-            </a>
+            <button id="sidebarToggle" class="sidebar-toggle-btn me-2">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
 
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto">
+            <div class="d-flex align-items-center gap-3">
+                <div class="d-flex align-items-center gap-3 me-2">
+                    <div class="compact-control">
+                        <label class="compact-toggle-switch">
+                            <input type="checkbox" id="theme-toggle">
+                            <span class="compact-toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="compact-control">
+                        <select class="compact-select" id="lang-select" onchange="setLanguage(this.value)">
+                            <option value="en">EN</option>
+                            <option value="ja">日本語</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="user-profile-wrapper">
+                    <div class="avatar-container" id="userProfileBtn">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=random" class="user-avatar"
+                            id="sidebarAvatarImg">
+                        <div class="online-status"></div>
+                    </div>
+
+                    <div class="user-dropdown-menu" id="userDropdownMenu">
+                        <div class="user-dropdown-header">
+                            <div class="user-name" id="displayUserName">Admin</div>
+                            <div class="user-role" id="displayUserRole">Administrator</div>
+                        </div>
+
+                        <a href="#" class="user-dropdown-item" onclick="handleEditProfile()">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                            </svg>
+                            <span data-i18n="editProfile">Edit Profile</span>
+                        </a>
+                        <a href="#" class="user-dropdown-item" onclick="handleChangeName()">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path
+                                    d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+                            </svg>
+                            <span data-i18n="changeName">Change Name</span>
+                        </a>
+                        <a href="#" class="user-dropdown-item" onclick="handleChangePassword()">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path
+                                    d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" />
+                            </svg>
+                            <span data-i18n="changePassword">Change Password</span>
+                        </a>
+                        <a href="#" class="user-dropdown-item"
+                            onclick="document.getElementById('avatarUploadInput').click()">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path
+                                    d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" />
+                            </svg>
+                            <span data-i18n="changeImage">Change Profile Image</span>
+                        </a>
+
+                        <div class="user-dropdown-divider"></div>
+
+                        <a href="#" class="user-dropdown-item text-danger" onclick="logout()">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path
+                                    d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z" />
+                            </svg>
+                            <span data-i18n="logout">Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapse navbar-collapse flex-grow-0 ms-lg-4" id="navbarNav">
+                <ul class="navbar-nav">
                     <li class="nav-item">
                         <a class="nav-link active" href="dashboard.html" data-i18n="dashboard">Dashboard</a>
                     </li>
@@ -45,65 +117,14 @@
                         <a class="nav-link" href="admin.html" data-i18n="admin">Admin</a>
                     </li>
                 </ul>
-
-                <div class="ms-auto d-flex align-items-center gap-3">
-                    <div class="d-flex align-items-center gap-3 me-2">
-                        <div class="compact-control">
-                            <label class="compact-toggle-switch">
-                                <input type="checkbox" id="theme-toggle">
-                                <span class="compact-toggle-slider"></span>
-                            </label>
-                        </div>
-
-                        <div class="compact-control">
-                            <select class="compact-select" id="lang-select" onchange="setLanguage(this.value)">
-                                <option value="en">EN</option>
-                                <option value="ja">日本語</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="user-profile-wrapper">
-                        <div class="avatar-container" id="userProfileBtn">
-                            <img src="https://ui-avatars.com/api/?name=Admin&background=random" class="user-avatar"
-                                id="sidebarAvatarImg">
-                            <div class="online-status"></div>
-                        </div>
-
-                        <div class="user-dropdown-menu" id="userDropdownMenu">
-                            <div class="user-dropdown-header">
-                                <div class="user-name" id="displayUserName">Admin</div>
-                                <div class="user-role" id="displayUserRole">Administrator</div>
-                            </div>
-
-                            <a href="#" class="user-dropdown-item" onclick="handleEditProfile()">
-                                <span>👤</span>
-                                <span data-i18n="editProfile">Edit Profile</span>
-                            </a>
-                            <a href="#" class="user-dropdown-item" onclick="handleChangeName()">
-                                <span>✏️</span>
-                                <span data-i18n="changeName">Change Name</span>
-                            </a>
-                            <a href="#" class="user-dropdown-item" onclick="handleChangePassword()">
-                                <span>🔑</span>
-                                <span data-i18n="changePassword">Change Password</span>
-                            </a>
-                            <a href="#" class="user-dropdown-item"
-                                onclick="document.getElementById('avatarUploadInput').click()">
-                                <span>🖼️</span>
-                                <span data-i18n="changeImage">Change Profile Image</span>
-                            </a>
-
-                            <div class="user-dropdown-divider"></div>
-
-                            <a href="#" class="user-dropdown-item text-danger" onclick="logout()">
-                                <span>🚪</span>
-                                <span data-i18n="logout">Logout</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
             </div>
+
+            <a class="navbar-brand warego-logo ms-auto" href="dashboard.html">
+                <div class="warego-icon">
+                    <img src="img/logo.png" alt="Warego Logo">
+                </div>
+                <span class="warego-text">Warego</span>
+            </a>
         </div>
     </nav>
 
@@ -174,7 +195,12 @@
             <div class="col-12">
                 <div class="card fade-in">
                     <div class="card-header bg-glass-danger">
-                        <h5 class="mb-0" data-i18n="lowStockAlerts">⚠️ Low Stock Products</h5>
+                        <h5 class="mb-0" data-i18n="lowStockAlerts">
+                            <svg class="icon-sm me-1" viewBox="0 0 24 24">
+                                <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+                            </svg>
+                            Low Stock Products
+                        </h5>
                     </div>
                     <div class="card-body">
                         <div id="alertsList" class="table-responsive">
@@ -201,6 +227,22 @@
         </div>
     </div>
 
+
+    <div class="sidebar-menu" id="sidebarMenu">
+        <div class="sidebar-header">
+            <h5 data-i18n="menu">Menu</h5>
+            <button class="sidebar-close-btn" id="sidebarClose">&times;</button>
+        </div>
+        <div class="sidebar-nav">
+            <a href="dashboard.html" class="sidebar-nav-link active" data-i18n="dashboard">Dashboard</a>
+            <a href="products.html" class="sidebar-nav-link" data-i18n="products">Products</a>
+            <a href="stock.html" class="sidebar-nav-link" data-i18n="stock">Stock Entry</a>
+            <a href="reports.html" class="sidebar-nav-link" data-i18n="reports">Reports</a>
+            <a href="admin.html" class="sidebar-nav-link" id="adminNavMobile" data-i18n="admin"
+                style="display: block;">Admin</a>
+        </div>
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
     <script src="js/theme.js"></script>
     <script src="js/sidebar.js"></script>

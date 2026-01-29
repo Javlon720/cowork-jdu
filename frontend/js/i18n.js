@@ -11,7 +11,7 @@ const translations = {
         lowStock: "Low Stock",
         categories: "Categories",
         stockByProducts: "Stock by Products",
-        lowStockAlerts: "⚠️ Low Stock Products",
+        lowStockAlerts: "Low Stock Products",
         product: "Product",
         category: "Category",
         remaining: "Remaining",
@@ -45,8 +45,8 @@ const translations = {
         low: "Low",
         good: "Good",
         stockEntry: "Stock Entry",
-        stockIn: "📥 Stock In",
-        stockOut: "📤 Stock Out",
+        stockIn: "Stock In",
+        stockOut: "Stock Out",
         selectProduct: "Select...",
         quantity: "Quantity",
         comment: "Comment",
@@ -64,7 +64,7 @@ const translations = {
         exportProductsDesc: "Export all product data in CSV format",
         stockHistoryExport: "Stock History",
         exportStockDesc: "Export all stock entry history in CSV format",
-        downloadCSV: "📥 Download CSV",
+        downloadCSV: "Download CSV",
         statistics: "Statistics",
         productsExported: "Products CSV file downloaded",
         stockExported: "Stock entries CSV file downloaded",
@@ -85,7 +85,8 @@ const translations = {
         editProfile: "Edit Profile",
         changeName: "Change Name",
         changePassword: "Change Password",
-        changeImage: "Change Profile Image"
+        changeImage: "Change Profile Image",
+        menu: "Menu"
     },
     ja: {
         dashboard: "ダッシュボード",
@@ -99,7 +100,7 @@ const translations = {
         lowStock: "在庫不足",
         categories: "カテゴリー",
         stockByProducts: "商品別在庫",
-        lowStockAlerts: "⚠️ 在庫不足商品",
+        lowStockAlerts: "在庫不足商品",
         product: "商品",
         category: "カテゴリー",
         remaining: "残り",
@@ -133,8 +134,8 @@ const translations = {
         low: "少ない",
         good: "良好",
         stockEntry: "入出庫",
-        stockIn: "📥 入庫",
-        stockOut: "📤 出庫",
+        stockIn: "入庫",
+        stockOut: "出庫",
         selectProduct: "選択...",
         quantity: "数量",
         comment: "コメント",
@@ -152,7 +153,7 @@ const translations = {
         exportProductsDesc: "すべての商品データをCSV形式でエクスポート",
         stockHistoryExport: "在庫履歴",
         exportStockDesc: "すべての入出庫履歴をCSV形式でエクスポート",
-        downloadCSV: "📥 CSVダウンロード",
+        downloadCSV: "CSVダウンロード",
         statistics: "統計",
         productsExported: "商品CSVファイルがダウンロードされました",
         stockExported: "在庫履歴CSVファイルがダウンロードされました",
@@ -173,7 +174,8 @@ const translations = {
         editProfile: "プロフィール編集",
         changeName: "名前変更",
         changePassword: "パスワード変更",
-        changeImage: "画像変更"
+        changeImage: "画像変更",
+        menu: "メニュー"
     }
 };
 

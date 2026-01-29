@@ -15,12 +15,11 @@ function checkAuth() {
     }
 
     const adminNav = document.getElementById('adminNav');
-    if (adminNav) {
-        if (user && user.role === 'admin') {
-            adminNav.style.display = 'block';
-        } else {
-            adminNav.style.display = 'none';
-        }
+    const adminNavMobile = document.getElementById('adminNavMobile');
+    if (adminNav || adminNavMobile) {
+        const display = (user && user.role === 'admin') ? 'block' : 'none';
+        if (adminNav) adminNav.style.display = display;
+        if (adminNavMobile) adminNavMobile.style.display = display;
     }
 
     const usernameDisplay = document.getElementById('usernameDisplay');
